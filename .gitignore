@@ -1,0 +1,9 @@
+/build
+/.idea
+/.kotlin
+/.gradle
+/app/build/
+/app/release/*.apk
+/app/src/*
+!/app/src/main/
+!/app/src/main/**
