@@ -1,6 +1,7 @@
 package com.example.mywordapp.core;
 
 import android.os.Environment;
+import com.example.mywordapp.data.Pair;
 import com.example.mywordapp.exceptions.BadFileException;
 import com.example.mywordapp.util.Util;
 
@@ -14,14 +15,14 @@ public class FileOperator {
     private FileOperator() {
     }
 
-    public static void save(List<String[]> list, Supplier<String> filename) {
+    public static void save(List<Pair> list, Supplier<String> filename) {
         Util.removeEmptyLines(list);
         try {
             File dir = new File(Environment.getExternalStorageDirectory(), "/Words");
             File outputFile = new File(dir, filename.get());
             FileWriter writer = new FileWriter(outputFile, true);
-            for (String[] arr : list) {
-                writer.append(arr[0]).append(";").append(arr[1]).append("\n");
+            for (Pair pair : list) {
+                writer.append(pair.toString()).append("\n");
             }
             writer.flush();
             writer.close();
@@ -30,8 +31,8 @@ public class FileOperator {
         }
     }
 
-    public static List<String[]> loadFrom(Supplier<String> filename) {
-        List<String[]> list = new ArrayList<>();
+    public static List<Pair> loadFrom(Supplier<String> filename) {
+        List<Pair> list = new ArrayList<>();
         try {
             File dir = new File(Environment.getExternalStorageDirectory(), "/Words");
             File inputFile = new File(dir, filename.get());
@@ -40,7 +41,7 @@ public class FileOperator {
                 BufferedReader reader = new BufferedReader(new FileReader(inputFile));
                 String line;
                 while ((line = reader.readLine()) != null) {
-                    list.add(line.split(";"));
+                    list.add(new Pair().fromCSVLine(line));
                 }
                 reader.close();
             }

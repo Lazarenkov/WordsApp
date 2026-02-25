@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+                  xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <Preference
+            app:key="pref_copy_clipboard"
+            app:title="Copy current set to clipboard" />
+
+    <SwitchPreferenceCompat
+            app:key="pref_repeat_learned"
+            app:title="Repeat learned"
+            app:defaultValue="false" />
+
+    <EditTextPreference
+            app:key="pref_set_size"
+            app:title="Words' set size"
+            app:dialogTitle="Size"
+            android:inputType="number"
+            android:positiveButtonText="Ок"
+            android:negativeButtonText="Отмена" />
+</PreferenceScreen>

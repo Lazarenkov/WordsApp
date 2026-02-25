@@ -8,12 +8,14 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.mywordapp.R;
 import com.example.mywordapp.core.WordsManager;
+import com.example.mywordapp.data.Pair;
 
 public class AddWordsActivity extends AppCompatActivity {
 
     private EditText editTextField1;
     private EditText editTextField2;
     private ImageButton btnAdd;
+
     WordsManager wordsManager = new WordsManager();
 
     @Override
@@ -29,12 +31,19 @@ public class AddWordsActivity extends AppCompatActivity {
             public void onClick(View v) {
                 String word1 = editTextField1.getText().toString().trim();
                 String word2 = editTextField2.getText().toString().trim();
+                Pair pair = new Pair(word1, word2);
 
-                if (word1.isBlank() && word2.isBlank()) {
+                if (pair.isEmpty()) {
                     showToast("Noting to add");
                     return;
                 }
-                wordsManager.addToCurrent(new String[]{word1, word2});
+
+                if (wordsManager.isAlreadyExists(pair)) {
+                    showToast("Already exists");
+                    return;
+                }
+
+                wordsManager.addToCurrent(pair);
                 showToast("Successfully added");
                 editTextField1.setText("");
                 editTextField2.setText("");

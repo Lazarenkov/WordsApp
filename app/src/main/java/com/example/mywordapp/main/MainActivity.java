@@ -12,6 +12,8 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.mywordapp.R;
 import com.example.mywordapp.core.WordsManager;
+import com.example.mywordapp.data.Pair;
+import com.example.mywordapp.props.Props;
 
 import java.util.List;
 import java.util.Random;
@@ -21,14 +23,17 @@ public class MainActivity extends AppCompatActivity {
     final static int REQUEST_CODE = 1001;
     private ImageButton btnNext;
     private ImageButton btnReload;
+    private ImageButton btnSettings;
     private ImageButton btnAdd;
     private ImageButton btnEdit;
     private ImageButton btnLearned;
     private TextView textViewFirst;
     private TextView textViewSecond;
+
     WordsManager wordsManager = new WordsManager();
-    private List<String[]> selected;
-    private String[] currentPair;
+
+    private List<Pair> selected;
+    private Pair currentPair;
     private boolean isPartialView;
     private int index = 0;
 
@@ -39,13 +44,16 @@ public class MainActivity extends AppCompatActivity {
 
         checkManageExternalStoragePermission();
 
+        btnSettings = findViewById(R.id.btnSettings);
         btnNext = findViewById(R.id.btnNext);
         btnReload = findViewById(R.id.btnReload);
         btnAdd = findViewById(R.id.btnAdd);
         btnEdit = findViewById(R.id.btnEdit);
-        btnLearned = findViewById(R.id.btnLearned);
         textViewFirst = findViewById(R.id.textViewFirst);
         textViewSecond = findViewById(R.id.textViewSecond);
+
+        btnLearned = findViewById(R.id.btnLearned);
+        updateBtnLearnedIcon();
 
         selected = wordsManager.getSelected();
         showNext();
@@ -57,6 +65,13 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        btnSettings.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                Intent intent = new Intent(MainActivity.this, SettingsActivity.class);
+                startActivity(intent);
+            }
+        });
+
         btnEdit.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 if (currentPair == null) {
@@ -64,7 +79,7 @@ public class MainActivity extends AppCompatActivity {
                     return;
                 }
                 Intent intent = new Intent(MainActivity.this, EditWordsActivity.class);
-                intent.putExtra("currentPair", currentPair);
+                intent.putExtra("currentPair", currentPair.toStringArray());
                 startActivityForResult(intent, REQUEST_CODE);
             }
         });
@@ -86,17 +101,26 @@ public class MainActivity extends AppCompatActivity {
 
         btnLearned.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                if (currentPair == null) {
-                    showToast("Noting to add");
-                    return;
+                if (Props.isRepeatLearned()) {
+                    if (currentPair == null) {
+                        showToast("Noting to return");
+                        return;
+                    }
+                    wordsManager.returnFromLearned(currentPair);
+                    showToast("Returned to learning");
+                } else {
+                    if (currentPair == null) {
+                        showToast("Noting to add");
+                        return;
+                    }
+                    wordsManager.setAsLearned(currentPair);
+                    showToast("Added to learned");
                 }
-                wordsManager.setAsLearned(currentPair);
                 selected = wordsManager.getSelected();
-                index = 0;
                 isPartialView = false;
                 clearAllTextView();
                 currentPair = null;
-                showToast("Added to learned");
+                index--;
             }
         });
     }
@@ -109,6 +133,29 @@ public class MainActivity extends AppCompatActivity {
             clearAllTextView();
             currentPair = null;
         }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (Props.wasChanges()) {
+            updateBtnLearnedIcon();
+            selected = wordsManager.getNewSelected();
+            index = 0;
+            isPartialView = false;
+            clearAllTextView();
+            currentPair = null;
+        }
+    }
+
+    private void updateBtnLearnedIcon() {
+        int buttonIconResId;
+        if (Props.isRepeatLearned()) {
+            buttonIconResId = R.drawable.back;
+        } else {
+            buttonIconResId = R.drawable.ok;
+        }
+        btnLearned.setImageResource(buttonIconResId);
     }
 
     private void checkManageExternalStoragePermission() {
@@ -126,21 +173,19 @@ public class MainActivity extends AppCompatActivity {
         }
 
         if (isPartialView) {
-            textViewFirst.setText(currentPair[0]);
-            textViewSecond.setText(currentPair[1]);
+            textViewFirst.setText(currentPair.getWord1());
+            textViewSecond.setText(currentPair.getWord2());
             isPartialView = false;
-            index++;
         } else {
             clearAllTextView();
-            currentPair = selected.get(index % selected.size());
-            if (new Random().nextInt(2) == 0) {
-                textViewFirst.setText(currentPair[0]);
+            currentPair = selected.get(++index % selected.size());
+            if (new Random().nextBoolean()) {
+                textViewFirst.setText(currentPair.getWord1());
             } else {
-                textViewSecond.setText(currentPair[1]);
+                textViewSecond.setText(currentPair.getWord2());
             }
             isPartialView = true;
         }
-
     }
 
     private void clearAllTextView() {

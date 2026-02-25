@@ -8,6 +8,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.mywordapp.R;
 import com.example.mywordapp.core.WordsManager;
+import com.example.mywordapp.data.Pair;
 
 public class EditWordsActivity extends AppCompatActivity {
 
@@ -18,14 +19,14 @@ public class EditWordsActivity extends AppCompatActivity {
 
     WordsManager wordsManager = new WordsManager();
 
-    private String[] currentPair;
+    private Pair currentPair;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.edit_words_activity);
 
-        currentPair = getIntent().getStringArrayExtra("currentPair");
+        currentPair = new Pair().fromStringArray(getIntent().getStringArrayExtra("currentPair"));
 
         textField1 = findViewById(R.id.editTextField1);
         textField2 = findViewById(R.id.editTextField2);
@@ -36,9 +37,9 @@ public class EditWordsActivity extends AppCompatActivity {
 
         btnOk.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                String[] newPair = new String[]{textField1.getText().toString(), textField2.getText().toString()};
-                if (newPair[0].isBlank() | newPair[1].isBlank()) {
-                    showToast("Both values should be specified ");
+                Pair newPair = new Pair(textField1.getText().toString().trim(), textField2.getText().toString().trim());
+                if (newPair.isEmpty()) {
+                    showToast("Both values should be specified");
                 } else {
                     wordsManager.replaceEverywhere(currentPair, newPair);
                     showToast("Successfully saved");
@@ -59,8 +60,8 @@ public class EditWordsActivity extends AppCompatActivity {
     }
 
     private void setTextFields() {
-        textField1.setText(currentPair[0]);
-        textField2.setText(currentPair[1]);
+        textField1.setText(currentPair.getWord1());
+        textField2.setText(currentPair.getWord2());
     }
 
     private void showToast(String message) {
