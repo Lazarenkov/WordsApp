@@ -1,13 +1,14 @@
 package com.example.mywordapp.main;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.Settings;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.ImageButton;
-import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.mywordapp.R;
@@ -27,8 +28,8 @@ public class MainActivity extends AppCompatActivity {
     private ImageButton btnAdd;
     private ImageButton btnEdit;
     private ImageButton btnLearned;
-    private TextView textViewFirst;
-    private TextView textViewSecond;
+    private EditText textViewFirst;
+    private EditText textViewSecond;
 
     WordsManager wordsManager = new WordsManager();
 
@@ -86,7 +87,9 @@ public class MainActivity extends AppCompatActivity {
 
         btnNext.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                showNext();
+                if (checkFirstField()) {
+                    showNext();
+                }
             }
         });
 
@@ -185,6 +188,21 @@ public class MainActivity extends AppCompatActivity {
                 textViewSecond.setText(currentPair.getWord2());
             }
             isPartialView = true;
+        }
+    }
+
+    private boolean checkFirstField() {
+        if (currentPair == null) {
+            return true;
+        }
+        String originalText = currentPair.getWord1().trim().toLowerCase();
+        String wroteText = textViewFirst.getText().toString().trim().toLowerCase();
+        if (wroteText.isBlank() || wroteText.equals(originalText)) {
+            textViewFirst.setTextColor(0xFFFFFFFF);
+            return true;
+        } else {
+            textViewFirst.setTextColor(Color.RED);
+            return false;
         }
     }
 

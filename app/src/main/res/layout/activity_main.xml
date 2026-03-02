@@ -11,26 +11,28 @@
             android:gravity="center"
             android:orientation="vertical"
             android:padding="16dp">
-        <TextView
+        <EditText
                 android:id="@+id/textViewFirst"
-                android:layout_width="wrap_content"
+                android:layout_width="330dp"
                 android:layout_height="wrap_content"
                 android:textSize="24sp"
                 android:textColor="#FFFFFFFF"
                 android:gravity="center"
+                android:background="@drawable/edit_text_background"
                 android:layout_marginBottom="30dp"/>
         <View
                 android:id="@+id/divider"
                 android:layout_width="330dp"
                 android:layout_height="2dp"
                 android:background="#FFFFFFFF"/>
-        <TextView
+        <EditText
                 android:id="@+id/textViewSecond"
-                android:layout_width="wrap_content"
+                android:layout_width="330dp"
                 android:layout_height="wrap_content"
                 android:textSize="24sp"
                 android:textColor="#FFFFFFFF"
                 android:gravity="center"
+                android:background="@drawable/edit_text_background"
                 android:layout_marginTop="30dp"/>
     </LinearLayout>
 
