@@ -4,67 +4,76 @@ import java.util.Objects;
 
 public class Pair {
 
-    private String word1 = "";
-    private String word2 = "";
+    private String foreign = "";
+    private String vernacular = "";
 
     public Pair() {
     }
 
-    public Pair(String word1, String word2) {
-        this.word1 = word1;
-        this.word2 = word2;
+    public Pair(String foreign, String vernacular) {
+        set(foreign, vernacular);
     }
 
-    public void set(String word1, String word2) {
-        this.word1 = word1;
-        this.word2 = word2;
+    public void set(String foreign, String vernacular) {
+        this.foreign = foreign.trim();
+        this.vernacular = vernacular.trim();
     }
 
-    public String getWord1() {
-        return word1;
+    public String getForeign() {
+        return foreign;
     }
 
-    public String getWord2() {
-        return word2;
+    public String getVernacular() {
+        return vernacular;
     }
 
     public Pair fromCSVLine(String line) {
         String[] data = line.split(";");
         if (data.length == 2) {
-            word1 = data[0].trim();
-            word2 = data[1].trim();
+            foreign = data[0].trim();
+            vernacular = data[1].trim();
         }
         return this;
     }
 
     public boolean isEmpty() {
-        return word1.isBlank() & word2.isBlank();
+        return foreign.isBlank() & vernacular.isBlank();
+    }
+
+    public boolean isPartlyEmpty() {
+        return foreign.isBlank() ^ vernacular.isBlank();
     }
 
     public String[] toStringArray() {
-        return new String[]{word1, word2};
+        return new String[]{foreign, vernacular};
     }
 
     public Pair fromStringArray(String[] array) {
-        word1 = array[0];
-        word2 = array[1];
+        foreign = array[0];
+        vernacular = array[1];
         return this;
     }
 
     @Override
     public String toString() {
-        return word1 + ";" + word2;
+        return foreign + ";" + vernacular;
     }
 
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
-        Pair pair = (Pair) o;
-        return (Objects.equals(word1, pair.word1) && Objects.equals(word2, pair.word2)) | (Objects.equals(word1, pair.word2) && Objects.equals(word2, pair.word1));
+        Pair object = (Pair) o;
+        return (foreign.equalsIgnoreCase(object.foreign) && vernacular.equalsIgnoreCase(object.vernacular)) | (foreign.equalsIgnoreCase(object.vernacular) && vernacular.equalsIgnoreCase(object.foreign));
+    }
+
+    public boolean contains(Object o){
+        if (o == null || o.getClass() != String.class) return false;
+        String object = ((String) o).trim();
+        return (foreign.equalsIgnoreCase(object) || vernacular.equalsIgnoreCase(object));
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(word1, word2);
+        return Objects.hash(foreign, vernacular);
     }
 }

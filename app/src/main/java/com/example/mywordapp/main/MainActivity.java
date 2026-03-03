@@ -28,8 +28,8 @@ public class MainActivity extends AppCompatActivity {
     private ImageButton btnAdd;
     private ImageButton btnEdit;
     private ImageButton btnLearned;
-    private EditText textViewFirst;
-    private EditText textViewSecond;
+    private EditText textForeign;
+    private EditText textVernacular;
 
     WordsManager wordsManager = new WordsManager();
 
@@ -50,8 +50,8 @@ public class MainActivity extends AppCompatActivity {
         btnReload = findViewById(R.id.btnReload);
         btnAdd = findViewById(R.id.btnAdd);
         btnEdit = findViewById(R.id.btnEdit);
-        textViewFirst = findViewById(R.id.textViewFirst);
-        textViewSecond = findViewById(R.id.textViewSecond);
+        textForeign = findViewById(R.id.textForeign);
+        textVernacular = findViewById(R.id.textVernacular);
 
         btnLearned = findViewById(R.id.btnLearned);
         updateBtnLearnedIcon();
@@ -176,16 +176,16 @@ public class MainActivity extends AppCompatActivity {
         }
 
         if (isPartialView) {
-            textViewFirst.setText(currentPair.getWord1());
-            textViewSecond.setText(currentPair.getWord2());
+            textForeign.setText(currentPair.getForeign());
+            textVernacular.setText(currentPair.getVernacular());
             isPartialView = false;
         } else {
             clearAllTextView();
             currentPair = selected.get(++index % selected.size());
             if (new Random().nextBoolean()) {
-                textViewFirst.setText(currentPair.getWord1());
+                textForeign.setText(currentPair.getForeign());
             } else {
-                textViewSecond.setText(currentPair.getWord2());
+                textVernacular.setText(currentPair.getVernacular());
             }
             isPartialView = true;
         }
@@ -195,20 +195,20 @@ public class MainActivity extends AppCompatActivity {
         if (currentPair == null) {
             return true;
         }
-        String originalText = currentPair.getWord1().trim().toLowerCase();
-        String wroteText = textViewFirst.getText().toString().trim().toLowerCase();
+        String originalText = currentPair.getForeign().trim().toLowerCase();
+        String wroteText = textForeign.getText().toString().trim().toLowerCase();
         if (wroteText.isBlank() || wroteText.equals(originalText)) {
-            textViewFirst.setTextColor(0xFFFFFFFF);
+            textForeign.setTextColor(0xFFFFFFFF);
             return true;
         } else {
-            textViewFirst.setTextColor(Color.RED);
+            textForeign.setTextColor(Color.RED);
             return false;
         }
     }
 
     private void clearAllTextView() {
-        textViewFirst.setText("");
-        textViewSecond.setText("");
+        textForeign.setText("");
+        textVernacular.setText("");
     }
 
     private void showToast(String message) {

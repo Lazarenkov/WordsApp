@@ -12,7 +12,7 @@
             android:orientation="vertical"
             android:padding="16dp">
         <EditText
-                android:id="@+id/textViewFirst"
+                android:id="@+id/textForeign"
                 android:layout_width="330dp"
                 android:layout_height="wrap_content"
                 android:textSize="24sp"
@@ -26,7 +26,7 @@
                 android:layout_height="2dp"
                 android:background="#FFFFFFFF"/>
         <EditText
-                android:id="@+id/textViewSecond"
+                android:id="@+id/textVernacular"
                 android:layout_width="330dp"
                 android:layout_height="wrap_content"
                 android:textSize="24sp"

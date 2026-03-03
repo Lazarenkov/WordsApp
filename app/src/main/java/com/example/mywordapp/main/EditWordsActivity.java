@@ -12,8 +12,8 @@ import com.example.mywordapp.data.Pair;
 
 public class EditWordsActivity extends AppCompatActivity {
 
-    private EditText textField1;
-    private EditText textField2;
+    private EditText editForeign;
+    private EditText editVernacular;
     private ImageButton btnOk;
     private ImageButton btnDelete;
 
@@ -28,8 +28,8 @@ public class EditWordsActivity extends AppCompatActivity {
 
         currentPair = new Pair().fromStringArray(getIntent().getStringArrayExtra("currentPair"));
 
-        textField1 = findViewById(R.id.editTextField1);
-        textField2 = findViewById(R.id.editTextField2);
+        editForeign = findViewById(R.id.editForeign);
+        editVernacular = findViewById(R.id.editVernacular);
         btnOk = findViewById(R.id.btnOk);
         btnDelete = findViewById(R.id.btnDelete);
 
@@ -37,7 +37,7 @@ public class EditWordsActivity extends AppCompatActivity {
 
         btnOk.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                Pair newPair = new Pair(textField1.getText().toString().trim(), textField2.getText().toString().trim());
+                Pair newPair = new Pair(editForeign.getText().toString().trim(), editVernacular.getText().toString().trim());
                 if (newPair.isEmpty()) {
                     showToast("Both values should be specified");
                 } else {
@@ -60,8 +60,8 @@ public class EditWordsActivity extends AppCompatActivity {
     }
 
     private void setTextFields() {
-        textField1.setText(currentPair.getWord1());
-        textField2.setText(currentPair.getWord2());
+        editForeign.setText(currentPair.getForeign());
+        editVernacular.setText(currentPair.getVernacular());
     }
 
     private void showToast(String message) {

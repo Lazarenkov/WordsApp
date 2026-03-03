@@ -35,7 +35,7 @@ public class Props {
         List<Pair> selected = FileOperator.loadFrom(Filename::selected);
         StringBuilder builder = new StringBuilder();
         for (Pair pair : selected) {
-            builder.append(pair.getWord1()).append(", ");
+            builder.append(pair.getForeign()).append(", ");
         }
         return builder.toString();
     }

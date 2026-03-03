@@ -42,6 +42,16 @@ public class WordsManager {
         return current.contains(data);
     }
 
+    public boolean isAlreadyExists(String data) {
+        List<Pair> current = FileOperator.loadFrom(Filename::current);
+        for (Pair pair : current){
+            if(pair.contains(data)){
+                return true;
+            }
+        }
+        return false;
+    }
+
     public void setAsLearned(Pair data) {
         deleteFromEverywhere(data);
         FileOperator.save(Util.toList(data), Filename::learned);

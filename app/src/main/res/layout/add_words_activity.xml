@@ -13,7 +13,7 @@
             android:orientation="vertical"
             android:padding="16dp">
         <EditText
-                android:id="@+id/editTextField1"
+                android:id="@+id/editForeign"
                 android:layout_width="330dp"
                 android:layout_height="100dp"
                 android:hint="English"
@@ -27,7 +27,7 @@
                 android:layout_height="2dp"
                 android:background="#FFFFFFFF"/>
         <EditText
-                android:id="@+id/editTextField2"
+                android:id="@+id/editVernacular"
                 android:layout_width="330dp"
                 android:layout_height="100dp"
                 android:hint="Русский"

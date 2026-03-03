@@ -12,8 +12,8 @@ import com.example.mywordapp.data.Pair;
 
 public class AddWordsActivity extends AppCompatActivity {
 
-    private EditText editTextField1;
-    private EditText editTextField2;
+    private EditText editForeign;
+    private EditText editVernacular;
     private ImageButton btnAdd;
 
     WordsManager wordsManager = new WordsManager();
@@ -23,30 +23,31 @@ public class AddWordsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.add_words_activity);
 
-        editTextField1 = findViewById(R.id.editTextField1);
-        editTextField2 = findViewById(R.id.editTextField2);
+        editForeign = findViewById(R.id.editForeign);
+        editVernacular = findViewById(R.id.editVernacular);
         btnAdd = findViewById(R.id.btnSave);
 
         btnAdd.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                String word1 = editTextField1.getText().toString().trim();
-                String word2 = editTextField2.getText().toString().trim();
-                Pair pair = new Pair(word1, word2);
+                Pair pair = new Pair(editForeign.getText().toString(), editVernacular.getText().toString());
 
                 if (pair.isEmpty()) {
                     showToast("Noting to add");
                     return;
                 }
-
-                if (wordsManager.isAlreadyExists(pair)) {
+                if (pair.isPartlyEmpty()) {
+                    showToast("Specify both values");
+                    return;
+                }
+                if (wordsManager.isAlreadyExists(pair.getForeign())) {
                     showToast("Already exists");
                     return;
                 }
 
                 wordsManager.addToCurrent(pair);
                 showToast("Successfully added");
-                editTextField1.setText("");
-                editTextField2.setText("");
+                editForeign.setText("");
+                editVernacular.setText("");
             }
         });
     }
